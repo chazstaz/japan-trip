@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Japan Trip · Sep 30 – Oct 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EF;
+    --paper:#FFFFFF;
+    --ink:#26221F;
+    --muted:#7A726B;
+    --red:#E7473C;
+    --red-soft:#FCE6E3;
+    --teal:#1E8E84;
+    --teal-soft:#DEF1EE;
+    --gold:#E9A93C;
+    --gold-soft:#FBEDD4;
+    --indigo:#3A5BA0;
+    --indigo-soft:#E2E8F6;
+    --line:#EFE4D8;
+    --shadow:0 10px 30px rgba(60,40,20,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Poppins',sans-serif;letter-spacing:-.02em;line-height:1.15}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  section{padding:64px 0}
+  .eyebrow{display:inline-block;font-family:'Poppins';font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(120% 120% at 80% 0%, #FFE9D6 0%, #FFF7EF 55%);
+    padding:84px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .sun{
+    position:absolute;top:-90px;right:-60px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(231,71,60,.22), rgba(231,71,60,0) 70%);
+    pointer-events:none;
+  }
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+  .hero h1 .accent{color:var(--red)}
+  .hero p.sub{font-size:1.18rem;color:var(--muted);max-width:560px;margin-top:16px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;box-shadow:var(--shadow)}
+  .pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .stat-row{display:flex;flex-wrap:wrap;gap:34px;margin-top:36px}
+  .stat .n{font-family:'Poppins';font-weight:800;font-size:2rem;color:var(--ink);line-height:1}
+  .stat .l{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:6px}
+
+  /* ---------- MAP ---------- */
+  .map-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;overflow:hidden}
+  .map-card svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:6px;font-size:.86rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+  /* ---------- CITY GLANCE CARDS ---------- */
+  .grid{display:grid;gap:18px}
+  .glance{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .city-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);position:relative;transition:transform .18s ease}
+  .city-card:hover{transform:translateY(-4px)}
+  .city-card .seq{position:absolute;top:18px;right:18px;font-family:'Poppins';font-weight:800;font-size:1.5rem;opacity:.16}
+  .city-card h3{font-size:1.3rem;font-weight:700;margin-bottom:2px}
+  .city-card .dates{font-size:.85rem;color:var(--muted);font-weight:600}
+  .city-card .nights{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .city-card p{font-size:.92rem;color:var(--muted);margin-top:12px}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:90px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .day{display:grid;grid-template-columns:90px 1fr;gap:22px;position:relative;padding:12px 0}
+  .day .date{text-align:right;padding-top:2px}
+  .day .date .d{font-family:'Poppins';font-weight:800;font-size:1.05rem}
+  .day .date .m{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .day .node{position:absolute;left:84px;top:20px;width:14px;height:14px;border-radius:50%;border:3px solid var(--cream);z-index:2}
+  .day .content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-left:8px}
+  .day .content .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:8px}
+  .day .content h4{font-family:'Poppins';font-weight:700;font-size:1.05rem;margin-bottom:3px}
+  .day .content p{font-size:.92rem;color:var(--muted)}
+  .day.travel .content{background:linear-gradient(90deg,var(--indigo-soft),#fff)}
+  .train-line{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.84rem;font-weight:600;color:var(--indigo)}
+  .train-line .mins{background:var(--indigo);color:#fff;border-radius:999px;padding:2px 9px;font-size:.76rem}
+
+  /* ---------- TRAIN LOGISTICS ---------- */
+  .routes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .route{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .route .od{display:flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:1.05rem}
+  .route .od .arrow{color:var(--red)}
+  .route .total{display:inline-block;margin:12px 0;background:var(--gold-soft);color:#a96a00;font-weight:700;font-size:.86rem;padding:5px 12px;border-radius:999px}
+  .route ul{list-style:none;margin-top:6px}
+  .route li{font-size:.88rem;color:var(--muted);padding:6px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+  .route li:first-child{border-top:none}
+  .route li b{color:var(--ink);font-weight:600}
+  .route .leg-time{white-space:nowrap;font-weight:600;color:var(--indigo)}
+
+  /* ---------- HIGHLIGHTS ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .tab{font-family:'Poppins';font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:all .15s ease;color:var(--muted)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}
+  .panel-head h3{font-size:1.7rem;font-weight:800}
+  .panel-head .jp{color:var(--muted);font-weight:600}
+  .panel .lede{color:var(--muted);max-width:680px;margin-bottom:22px}
+  .hl-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .hl{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .hl .ic{font-size:1.3rem}
+  .hl h5{font-family:'Poppins';font-weight:700;font-size:1rem;margin:8px 0 4px}
+  .hl p{font-size:.88rem;color:var(--muted)}
+  .eat{background:var(--red-soft);border-color:#f6d4cf}
+  .note{background:var(--teal-soft);border:1px solid #c7e6e1;border-radius:16px;padding:16px 18px;margin-top:20px;font-size:.92rem}
+  .note b{color:var(--teal)}
+
+  /* ---------- DAYTRIP CALLOUT ---------- */
+  .callout{background:linear-gradient(120deg,#FFF1DC,#FFE3DE);border:1px solid #f6d4cf;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+  .callout h3{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  .callout .opts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
+  .opt{background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:14px;padding:16px}
+  .opt .rank{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .opt h5{font-family:'Poppins';font-weight:700;margin:4px 0}
+  .opt p{font-size:.86rem;color:var(--muted)}
+  .opt .time{font-size:.8rem;font-weight:700;color:var(--indigo);margin-top:8px;display:inline-block}
+
+  footer{text-align:center;padding:50px 24px 70px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+  footer .heart{color:var(--red)}
+
+  @media(max-width:560px){
+    .timeline::before{left:64px}
+    .day{grid-template-columns:64px 1fr;gap:14px}
+    .day .node{left:58px}
+    .stat-row{gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <span class="eyebrow">🇯🇵 13 days · 5 stops · 1 great loop</span>
+    <h1>Our <span class="accent">Japan</span> Trip</h1>
+    <p class="sub">From Tokyo's neon to Kanazawa's gold leaf, hot spring soaks to canal towns. Here's exactly where we're going and how we get there.</p>
+    <div class="pills">
+      <span class="pill"><span class="dot" style="background:var(--red)"></span>Tokyo</span>
+      <span class="pill"><span class="dot" style="background:var(--teal)"></span>Osaka</span>
+      <span class="pill"><span class="dot" style="background:var(--gold)"></span>Kurashiki</span>
+      <span class="pill"><span class="dot" style="background:var(--indigo)"></span>Kaga Onsen</span>
+      <span class="pill"><span class="dot" style="background:#9B5DE5"></span>Kanazawa</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="n">Sep 30</div><div class="l">Arrive Tokyo</div></div>
+      <div class="stat"><div class="n">Oct 12</div><div class="l">Fly home</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Cities</div></div>
+      <div class="stat"><div class="n">~8h</div><div class="l">Total on rails</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAP ===== -->
+<section id="map">
+  <div class="wrap">
+    <span class="eyebrow">The Route</span>
+    <h2 style="font-size:2rem;margin-bottom:6px">Where we're headed</h2>
+    <p style="color:var(--muted);max-width:600px;margin-bottom:26px">A clockwise loop: down to Kansai, up the Sea of Japan coast, then back to Tokyo. Numbers show the order we visit.</p>
+    <div class="map-card">
+      <svg viewBox="0 0 720 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Japan with our trip stops marked">
+        <!-- sea -->
+        <rect x="6" y="6" width="708" height="668" rx="20" fill="#E9F2F6"/>
+        <!-- Japan landmass (real coastline, equirectangular projection) -->
+        <g fill="#F3E8DC" stroke="#D8C3A8" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M142.8,513.5 L187.9,499.3 L236.1,493.1 L261.9,485.0 L287.6,485.0 L277.9,499.3 L287.6,523.7 L306.9,531.9 L332.6,499.3 L329.4,482.9 L339.1,487.0 L380.9,489.0 L400.2,485.0 L398.6,489.0 L408.3,466.6 L429.2,474.8 L464.6,442.1 L467.8,335.9 L483.9,286.9 L498.4,278.7 L483.9,229.8 L480.7,209.3 L464.6,205.2 L445.3,217.5 L435.6,246.1 L432.4,266.5 L426.0,311.4 L403.4,348.2 L380.9,380.8 L352.0,389.0 L348.7,368.6 L329.4,374.7 L326.2,405.3 L306.9,433.9 L281.2,448.2 L258.6,448.2 L223.2,448.2 L197.5,454.3 L165.3,482.9 L146.0,495.2 Z"/>
+          <path d="M144.4,523.7 L168.5,542.1 L175.0,593.2 L158.9,617.7 L136.4,634.0 L120.3,613.6 L104.2,564.6 L120.3,552.3 L113.8,531.9 L126.7,515.6 Z"/>
+          <path d="M242.6,501.3 L261.9,515.6 L252.2,531.9 L226.5,544.2 L200.7,556.4 L195.9,531.9 L200.7,511.5 L229.7,497.2 Z"/>
+          <path d="M435.6,205.2 L454.9,172.6 L461.4,160.3 L487.1,160.3 L538.6,188.9 L577.2,148.1 L615.8,131.8 L599.7,90.9 L570.8,99.1 L532.1,90.9 L496.8,46.0 L480.7,58.2 L487.1,103.2 L451.7,131.8 L435.6,160.3 Z"/>
+        </g>
+
+        <!-- route line: Tokyo -> Osaka -> Kaga -> Kanazawa -> back to Tokyo -->
+        <path d="M425.6,442.9 L290.8,483.3 L316.9,417.6 L328.1,407.0 L425.6,442.9"
+              fill="none" stroke="#E7473C" stroke-width="2.6" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".6"/>
+        <!-- Kurashiki day-trip spur from Osaka -->
+        <path d="M290.8,483.3 L235.2,487.4" fill="none" stroke="#E9A93C" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round" opacity=".8"/>
+
+        <!-- water labels -->
+        <text x="120" y="250" font-family="Inter,sans-serif" font-size="13" fill="#A6C6D2" font-style="italic">Sea of Japan</text>
+        <text x="556" y="545" font-family="Inter,sans-serif" font-size="13" fill="#A6C6D2" font-style="italic">Pacific Ocean</text>
+
+        <!-- PINS -->
+        <!-- Tokyo (start + finish) -->
+        <g>
+          <circle cx="425.6" cy="442.9" r="11" fill="#E7473C" stroke="#fff" stroke-width="3"/>
+          <text x="425.6" y="446.7" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="800" fill="#fff">1·5</text>
+          <text x="441" y="440" text-anchor="start" font-family="Poppins,sans-serif" font-size="15" font-weight="700" fill="#26221F">Tokyo</text>
+          <text x="441" y="456" text-anchor="start" font-family="Inter,sans-serif" font-size="11" fill="#7A726B">start &amp; finish</text>
+        </g>
+        <!-- Osaka -->
+        <g>
+          <circle cx="290.8" cy="483.3" r="10" fill="#1E8E84" stroke="#fff" stroke-width="3"/>
+          <text x="290.8" y="487" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" font-weight="800" fill="#fff">2</text>
+          <text x="290.8" y="513" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#26221F">Osaka</text>
+        </g>
+        <!-- Kurashiki -->
+        <g>
+          <circle cx="235.2" cy="487.4" r="9" fill="#E9A93C" stroke="#fff" stroke-width="3"/>
+          <text x="235.2" y="490.8" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="800" fill="#fff">★</text>
+          <text x="228" y="513" text-anchor="end" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#26221F">Kurashiki</text>
+          <text x="228" y="528" text-anchor="end" font-family="Inter,sans-serif" font-size="10.5" fill="#7A726B">day trip</text>
+        </g>
+        <!-- Kanazawa -->
+        <g>
+          <circle cx="328.1" cy="407.0" r="10" fill="#9B5DE5" stroke="#fff" stroke-width="3"/>
+          <text x="328.1" y="410.7" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" font-weight="800" fill="#fff">4</text>
+          <text x="340" y="398" text-anchor="start" font-family="Poppins,sans-serif" font-size="13.5" font-weight="700" fill="#26221F">Kanazawa</text>
+        </g>
+        <!-- Kaga Onsen -->
+        <g>
+          <circle cx="316.9" cy="417.6" r="9" fill="#3A5BA0" stroke="#fff" stroke-width="3"/>
+          <text x="316.9" y="421" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="800" fill="#fff">3</text>
+          <text x="305" y="432" text-anchor="end" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#26221F">Kaga Onsen</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:var(--red)"></i> Tokyo</span>
+        <span><i style="background:var(--teal)"></i> Osaka</span>
+        <span><i style="background:var(--gold)"></i> Kurashiki (day trip)</span>
+        <span><i style="background:var(--indigo)"></i> Kaga Onsen</span>
+        <span><i style="background:#9B5DE5"></i> Kanazawa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CITY GLANCE ===== -->
+<section id="glance" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">At a glance</span>
+    <h2 style="font-size:2rem;margin-bottom:22px">The five stops</h2>
+    <div class="grid glance">
+      <div class="city-card">
+        <span class="seq">01</span>
+        <h3>Tokyo</h3>
+        <div class="dates">Sep 30 – Oct 2</div>
+        <span class="nights" style="background:var(--red-soft);color:var(--red)">2 nights</span>
+        <p>Land, shake off jet lag, and dive into the world's biggest city before heading west.</p>
+      </div>
+      <div class="city-card">
+        <span class="seq">02</span>
+        <h3>Osaka</h3>
+        <div class="dates">Oct 2 – 5</div>
+        <span class="nights" style="background:var(--teal-soft);color:var(--teal)">3 nights</span>
+        <p>Japan's kitchen. Our base for Dotonbori nights and the Kurashiki day trip.</p>
+      </div>
+      <div class="city-card">
+        <span class="seq">03</span>
+        <h3>Kaga Onsen</h3>
+        <div class="dates">Oct 5 – 6</div>
+        <span class="nights" style="background:var(--indigo-soft);color:var(--indigo)">1 night</span>
+        <p>A hot spring retreat. One slow night of ryokan dining and open-air baths.</p>
+      </div>
+      <div class="city-card">
+        <span class="seq">04</span>
+        <h3>Kanazawa</h3>
+        <div class="dates">Oct 6 – 9</div>
+        <span class="nights" style="background:#F0E4FB;color:#7d3fc4">3 nights</span>
+        <p>Gold leaf, samurai districts, and one of Japan's three great gardens.</p>
+      </div>
+      <div class="city-card">
+        <span class="seq">05</span>
+        <h3>Tokyo</h3>
+        <div class="dates">Oct 9 – 12</div>
+        <span class="nights" style="background:var(--red-soft);color:var(--red)">3 nights</span>
+        <p>Back to the capital for a final stretch before flying home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline" style="background:linear-gradient(180deg,#fff,var(--cream))">
+  <div class="wrap">
+    <span class="eyebrow">Day by day</span>
+    <h2 style="font-size:2rem;margin-bottom:26px">The whole trip, one day at a time</h2>
+    <div class="timeline">
+
+      <div class="day">
+        <div class="date"><div class="d">30</div><div class="m">Tue Sep</div></div>
+        <div class="node" style="background:var(--red)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--red-soft);color:var(--red)">Arrive · Tokyo</span>
+          <h4>Touch down in Tokyo</h4>
+          <p>Land, get to the hotel, and ease in with a gentle first evening, maybe ramen and a neighborhood wander.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="date"><div class="d">01</div><div class="m">Wed Oct</div></div>
+        <div class="node" style="background:var(--red)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--red-soft);color:var(--red)">Tokyo</span>
+          <h4>Full day in the capital</h4>
+          <p>Shibuya, Asakusa &amp; Senso-ji, Meiji Shrine, or teamLab. A big first taste of the city.</p>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">02</div><div class="m">Thu Oct</div></div>
+        <div class="node" style="background:var(--indigo)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--indigo-soft);color:var(--indigo)">Travel · Tokyo → Osaka</span>
+          <h4>Bullet train west to Osaka</h4>
+          <p>Tokaido Shinkansen down to Shin-Osaka, then check in and hit Dotonbori for the evening.</p>
+          <div class="train-line">🚄 Tokaido Shinkansen (Nozomi) <span class="mins">~2h30m</span></div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="date"><div class="d">03</div><div class="m">Fri Oct</div></div>
+        <div class="node" style="background:var(--teal)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--teal-soft);color:var(--teal)">Osaka</span>
+          <h4>Eat your way through Osaka</h4>
+          <p>Osaka Castle, Kuromon Market, Umeda Sky Building, and street food till you can't move.</p>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">04</div><div class="m">Sat Oct</div></div>
+        <div class="node" style="background:var(--gold)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--gold-soft);color:#a96a00">Day trip · Kurashiki</span>
+          <h4>Canal town day trip, back to Osaka to sleep</h4>
+          <p>The Bikan historical quarter, willow-lined canal, boat ride, and the Ohara Museum of Art. Return to Osaka for the night.</p>
+          <div class="train-line">🚄 Shinkansen to Okayama + local to Kurashiki <span class="mins">~1h10m each way</span></div>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">05</div><div class="m">Sun Oct</div></div>
+        <div class="node" style="background:var(--indigo)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--indigo-soft);color:var(--indigo)">Travel · Osaka → Kaga Onsen</span>
+          <h4>Off to the hot springs</h4>
+          <p>Thunderbird limited express to Tsuruga, quick cross-platform transfer to the new Shinkansen up to Kaga Onsen. Check into the ryokan and soak.</p>
+          <div class="train-line">🚄 Thunderbird + Hokuriku Shinkansen <span class="mins">~2h</span></div>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">06</div><div class="m">Mon Oct</div></div>
+        <div class="node" style="background:#9B5DE5"></div>
+        <div class="content">
+          <span class="tag" style="background:#F0E4FB;color:#7d3fc4">Travel · Kaga Onsen → Kanazawa</span>
+          <h4>Short hop to Kanazawa</h4>
+          <p>A quick morning Shinkansen ride. Drop bags and start exploring the old gold-leaf city in the afternoon.</p>
+          <div class="train-line">🚄 Hokuriku Shinkansen <span class="mins">~20 min</span></div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="date"><div class="d">07</div><div class="m">Tue Oct</div></div>
+        <div class="node" style="background:#9B5DE5"></div>
+        <div class="content">
+          <span class="tag" style="background:#F0E4FB;color:#7d3fc4">Kanazawa</span>
+          <h4>Gardens &amp; geisha districts</h4>
+          <p>Kenrokuen Garden, Kanazawa Castle, the Higashi Chaya teahouse district, and Omicho seafood market.</p>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">08</div><div class="m">Wed Oct</div></div>
+        <div class="node" style="background:var(--gold)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--gold-soft);color:#a96a00">Open day · day trip?</span>
+          <h4>Free day from Kanazawa</h4>
+          <p>My top pick: Shirakawa-go's UNESCO thatched villages. Easier alternatives are Toyama or the Eiheiji Zen temple. See the options below.</p>
+          <div class="train-line">🚌 Bus to Shirakawa-go <span class="mins">~1h15m</span></div>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">09</div><div class="m">Thu Oct</div></div>
+        <div class="node" style="background:var(--red)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--indigo-soft);color:var(--indigo)">Travel · Kanazawa → Tokyo</span>
+          <h4>Back to Tokyo</h4>
+          <p>The Kagayaki Shinkansen straight through to Tokyo Station. Settle into the final base.</p>
+          <div class="train-line">🚄 Hokuriku Shinkansen (Kagayaki) <span class="mins">~2h30m</span></div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="date"><div class="d">10</div><div class="m">Fri Oct</div></div>
+        <div class="node" style="background:var(--red)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--red-soft);color:var(--red)">Tokyo</span>
+          <h4>Tokyo, round two</h4>
+          <p>The neighborhoods we missed the first time, plus a possible day trip to Nikko, Kamakura, or Hakone.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="date"><div class="d">11</div><div class="m">Sat Oct</div></div>
+        <div class="node" style="background:var(--red)"></div>
+        <div class="content">
+          <span class="tag" style="background:var(--red-soft);color:var(--red)">Tokyo</span>
+          <h4>Last full day</h4>
+          <p>Souvenir shopping, a final great meal, and the views we've been saving for the end.</p>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div class="date"><div class="d">12</div><div class="m">Sun Oct</div></div>
+        <div class="node" style="background:var(--ink)"></div>
+        <div class="content">
+          <span class="tag" style="background:#eee;color:#555">Tokyo → Home</span>
+          <h4>Fly home ✈️</h4>
+          <p>One last morning, then to the airport. Sayonara, Japan.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== DAY TRIP CALLOUT ===== -->
+<section id="daytrip" style="padding-top:0">
+  <div class="wrap">
+    <div class="callout">
+      <span class="eyebrow">Your open question</span>
+      <h3>What to do on Oct 8 from Kanazawa</h3>
+      <p style="color:var(--muted);max-width:620px">You've got a free day with Kanazawa as a base. Here are three strong options, ranked by how much I'd recommend them.</p>
+      <div class="opts">
+        <div class="opt">
+          <span class="rank">★ Top pick</span>
+          <h5>Shirakawa-go</h5>
+          <p>UNESCO World Heritage village of steep thatched gassho-zukuri farmhouses, surrounded by mountains. Postcard-perfect and uniquely Japanese. Often paired with quieter Gokayama.</p>
+          <span class="time">🚌 ~1h15m by direct bus</span>
+        </div>
+        <div class="opt">
+          <span class="rank">Easy &amp; close</span>
+          <h5>Toyama</h5>
+          <p>A short Shinkansen hop. Striking glass art museum, a relaxed riverside city, and gateway to the Kurobe gorge and alpine route.</p>
+          <span class="time">🚄 ~20 min by Shinkansen</span>
+        </div>
+        <div class="opt">
+          <span class="rank">For something calm</span>
+          <h5>Eiheiji Temple</h5>
+          <p>A working Zen Buddhist monastery in the cedar forest near Fukui. Quiet, atmospheric, and a complete change of pace from the cities.</p>
+          <span class="time">🚄🚌 ~1h30m via Fukui</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAIN LOGISTICS ===== -->
+<section id="trains" style="background:linear-gradient(180deg,var(--cream),#fff)">
+  <div class="wrap">
+    <span class="eyebrow">Getting around</span>
+    <h2 style="font-size:2rem;margin-bottom:6px">Train logistics &amp; journey lengths</h2>
+    <p style="color:var(--muted);max-width:640px;margin-bottom:26px">Every transfer between cities, with the lines and how long each leg takes. All times are approximate and exclude waits.</p>
+    <div class="routes">
+
+      <div class="route">
+        <div class="od">Tokyo <span class="arrow">→</span> Osaka</div>
+        <span class="total">Total ~2h 30m</span>
+        <ul>
+          <li><b>Tokaido Shinkansen · Nozomi</b><span class="leg-time">~2h27m</span></li>
+          <li>Tokyo → Shin-Osaka, direct, no transfer<span class="leg-time">515 km</span></li>
+        </ul>
+      </div>
+
+      <div class="route">
+        <div class="od">Osaka <span class="arrow">→</span> Kurashiki</div>
+        <span class="total">Total ~1h 10m each way</span>
+        <ul>
+          <li><b>Sanyo Shinkansen</b> · Shin-Osaka → Okayama<span class="leg-time">~50 min</span></li>
+          <li>Transfer at Okayama<span class="leg-time">~10 min</span></li>
+          <li><b>JR Sanyo Line</b> · Okayama → Kurashiki<span class="leg-time">~15 min</span></li>
+        </ul>
+      </div>
+
+      <div class="route">
+        <div class="od">Osaka <span class="arrow">→</span> Kaga Onsen</div>
+        <span class="total">Total ~2h</span>
+        <ul>
+          <li><b>Thunderbird Ltd. Express</b> · Osaka → Tsuruga<span class="leg-time">~1h25m</span></li>
+          <li>Cross-platform transfer at Tsuruga<span class="leg-time">~7 min</span></li>
+          <li><b>Hokuriku Shinkansen</b> · Tsuruga → Kaga Onsen<span class="leg-time">~25 min</span></li>
+        </ul>
+      </div>
+
+      <div class="route">
+        <div class="od">Kaga Onsen <span class="arrow">→</span> Kanazawa</div>
+        <span class="total">Total ~20 min</span>
+        <ul>
+          <li><b>Hokuriku Shinkansen</b> · Tsurugi / Hakutaka<span class="leg-time">~20 min</span></li>
+          <li>Direct, no transfer<span class="leg-time">easy hop</span></li>
+        </ul>
+      </div>
+
+      <div class="route">
+        <div class="od">Kanazawa <span class="arrow">→</span> Tokyo</div>
+        <span class="total">Total ~2h 30m</span>
+        <ul>
+          <li><b>Hokuriku Shinkansen · Kagayaki</b><span class="leg-time">~2h28m</span></li>
+          <li>Direct via Toyama, Nagano, Omiya<span class="leg-time">reserved seats</span></li>
+        </ul>
+      </div>
+
+      <div class="route" style="background:linear-gradient(120deg,var(--teal-soft),#fff)">
+        <div class="od">💡 Worth knowing</div>
+        <ul>
+          <li>The Osaka–Kaga route changed in <b>March 2024</b> when the Shinkansen reached Tsuruga, so older guides may show a direct Thunderbird.<span class="leg-time"></span></li>
+          <li>Reserve Shinkansen seats ahead, especially the popular Nozomi and Kagayaki.<span class="leg-time"></span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<section id="highlights">
+  <div class="wrap">
+    <span class="eyebrow">What to do</span>
+    <h2 style="font-size:2rem;margin-bottom:22px">Highlights by city</h2>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-p="p-tokyo">Tokyo</button>
+      <button class="tab" data-p="p-osaka">Osaka</button>
+      <button class="tab" data-p="p-kurashiki">Kurashiki</button>
+      <button class="tab" data-p="p-kaga">Kaga Onsen</button>
+      <button class="tab" data-p="p-kanazawa">Kanazawa</button>
+    </div>
+
+    <!-- TOKYO -->
+    <div class="panel active" id="p-tokyo">
+      <div class="panel-head"><h3>Tokyo</h3><span class="jp">東京</span></div>
+      <p class="lede">The capital, twice over. A frantic, dazzling, endlessly deep city. We have it at both ends of the trip, so we can split the must-sees.</p>
+      <div class="hl-grid">
+        <div class="hl"><div class="ic">🌆</div><h5>Shibuya &amp; the Scramble</h5><p>The famous crossing plus a sunset view from Shibuya Sky.</p></div>
+        <div class="hl"><div class="ic">⛩️</div><h5>Senso-ji, Asakusa</h5><p>Tokyo's oldest temple and the lantern-lined Nakamise street.</p></div>
+        <div class="hl"><div class="ic">🌳</div><h5>Meiji Shrine &amp; Harajuku</h5><p>Forest calm beside Tokyo's wildest fashion street.</p></div>
+        <div class="hl"><div class="ic">🎨</div><h5>teamLab</h5><p>Immersive digital art worlds. Book tickets in advance.</p></div>
+        <div class="hl eat"><div class="ic">🍣</div><h5>Eat: Tsukiji Outer Market</h5><p>Morning sushi, tamago skewers, and fresh seafood bowls.</p></div>
+        <div class="hl eat"><div class="ic">🍜</div><h5>Eat: Shinjuku izakaya</h5><p>Tiny bars in Omoide Yokocho and Golden Gai after dark.</p></div>
+      </div>
+      <div class="note"><b>Tip:</b> Save a day-trip option (Nikko, Kamakura, or Hakone) for the Oct 10–11 stretch when you're back.</div>
+    </div>
+
+    <!-- OSAKA -->
+    <div class="panel" id="p-osaka">
+      <div class="panel-head"><h3>Osaka</h3><span class="jp">大阪</span></div>
+      <p class="lede">Loud, friendly, and obsessed with food. The locals' motto is kuidaore, "eat until you drop." Our base for three nights.</p>
+      <div class="hl-grid">
+        <div class="hl"><div class="ic">🎡</div><h5>Dotonbori</h5><p>Neon canal strip with the Glico running man. Best at night.</p></div>
+        <div class="hl"><div class="ic">🏯</div><h5>Osaka Castle</h5><p>Golden-trimmed keep set in a moat and park.</p></div>
+        <div class="hl"><div class="ic">🌃</div><h5>Umeda Sky Building</h5><p>Floating-garden observatory with 360° city views.</p></div>
+        <div class="hl"><div class="ic">🛍️</div><h5>Kuromon Ichiba Market</h5><p>Covered market for grilled scallops, wagyu skewers, fruit.</p></div>
+        <div class="hl eat"><div class="ic">🐙</div><h5>Eat: takoyaki &amp; okonomiyaki</h5><p>The two dishes Osaka does better than anywhere.</p></div>
+        <div class="hl eat"><div class="ic">🍢</div><h5>Eat: kushikatsu in Shinsekai</h5><p>Deep-fried skewers under the retro Tsutenkaku tower.</p></div>
+      </div>
+    </div>
+
+    <!-- KURASHIKI -->
+    <div class="panel" id="p-kurashiki">
+      <div class="panel-head"><h3>Kurashiki</h3><span class="jp">倉敷</span></div>
+      <p class="lede">A perfectly preserved canal town from the Edo era. White-walled storehouses, willow trees, and an art museum that surprises everyone. An easy, lovely day from Osaka.</p>
+      <div class="hl-grid">
+        <div class="hl"><div class="ic">🛶</div><h5>Bikan Historical Quarter</h5><p>Wander the willow-lined canal past former rice warehouses.</p></div>
+        <div class="hl"><div class="ic">🚣</div><h5>Canal boat ride</h5><p>A slow punt down the water is the classic Kurashiki photo.</p></div>
+        <div class="hl"><div class="ic">🖼️</div><h5>Ohara Museum of Art</h5><p>Japan's first Western art museum, with El Greco and Monet.</p></div>
+        <div class="hl"><div class="ic">🧵</div><h5>Ivy Square</h5><p>An ivy-covered former mill turned shops and cafes.</p></div>
+        <div class="hl eat"><div class="ic">👖</div><h5>Denim Street</h5><p>This region is Japan's denim birthplace, even denim ice cream.</p></div>
+        <div class="hl eat"><div class="ic">🍑</div><h5>Eat: Okayama peaches &amp; grapes</h5><p>The area is famous for white peaches and Muscat grapes.</p></div>
+      </div>
+    </div>
+
+    <!-- KAGA ONSEN -->
+    <div class="panel" id="p-kaga">
+      <div class="panel-head"><h3>Kaga Onsen</h3><span class="jp">加賀温泉</span></div>
+      <p class="lede">Not one town but a cluster of historic hot spring villages. One night here is about slowing down: a soak, a kaiseki dinner, and a quiet walk. The classic ryokan experience.</p>
+      <div class="hl-grid">
+        <div class="hl"><div class="ic">♨️</div><h5>Yamashiro Onsen</h5><p>Soak at the beautiful Kosoyu, a recreated Meiji-era bathhouse.</p></div>
+        <div class="hl"><div class="ic">🍁</div><h5>Yamanaka &amp; Kakusenkei Gorge</h5><p>A riverside walk between the artful Korogi and Ayatori bridges.</p></div>
+        <div class="hl"><div class="ic">🏮</div><h5>Ryokan night</h5><p>In-room kaiseki dinner, yukata robes, and a private or open-air bath.</p></div>
+        <div class="hl"><div class="ic">🍵</div><h5>Natadera Temple</h5><p>Caves, cliffs, and mossy grounds, a serene side trip if there's time.</p></div>
+        <div class="hl eat"><div class="ic">🦀</div><h5>Eat: snow crab &amp; local seafood</h5><p>Early-autumn Sea of Japan catches feature in kaiseki menus.</p></div>
+        <div class="hl eat"><div class="ic">🏺</div><h5>See: Kutani ware</h5><p>The region's famously colorful porcelain, great as a keepsake.</p></div>
+      </div>
+    </div>
+
+    <!-- KANAZAWA -->
+    <div class="panel" id="p-kanazawa">
+      <div class="panel-head"><h3>Kanazawa</h3><span class="jp">金沢</span></div>
+      <p class="lede">A castle town that escaped wartime bombing, so its samurai and geisha districts survive intact. Famous for gold leaf, fresh seafood, and one of Japan's three great gardens.</p>
+      <div class="hl-grid">
+        <div class="hl"><div class="ic">🌸</div><h5>Kenrokuen Garden</h5><p>One of Japan's three most celebrated landscape gardens.</p></div>
+        <div class="hl"><div class="ic">🏯</div><h5>Kanazawa Castle</h5><p>Reconstructed gates and turrets right beside the garden.</p></div>
+        <div class="hl"><div class="ic">🏮</div><h5>Higashi Chaya District</h5><p>Wooden teahouse streets where geisha still perform.</p></div>
+        <div class="hl"><div class="ic">⚔️</div><h5>Nagamachi Samurai District</h5><p>Earthen-walled lanes and a preserved samurai residence.</p></div>
+        <div class="hl"><div class="ic">🎨</div><h5>21st Century Museum</h5><p>Playful contemporary art, including the famous pool installation.</p></div>
+        <div class="hl eat"><div class="ic">🍶</div><h5>Eat: Omicho Market</h5><p>Kanazawa's kitchen, seafood bowls and grilled crab.</p></div>
+        <div class="hl eat"><div class="ic">🍦</div><h5>Eat: gold leaf ice cream</h5><p>Soft serve wrapped in a sheet of edible gold. Very Kanazawa.</p></div>
+      </div>
+      <div class="note"><b>Reminder:</b> Oct 8 is your free day, see the day-trip options above. Shirakawa-go is the standout.</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Made with <span class="heart">♥</span> for our trip · Sep 30 – Oct 12, 2026<br>
+  Train times are approximate and based on current routings. Reserve Shinkansen seats in advance.
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.p).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
